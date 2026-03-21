@@ -1,21 +1,14 @@
-import asyncio
+import logging
 from converters import *
 
 
 def main():
-    amount = int(input('Введите значение в USD: \n'))
+    user_currency_from = (input('Введите значение валюты из которой переводим: \n')).upper()
+    user_currency_to = (input('Введите значение валюты в которую переводим: \n')).upper()
+    amount = int(input(f'Введите значение в {user_currency_from}: \n'))
 
-    converter = UsdRubConverter()
-    print(f"{amount} USD to RUB: {converter.convert_usd_to_rub(amount)}")
-
-    converter = UsdEurConverter()
-    print(f"{amount} USD to EUR: {converter.convert_usd_to_eur(amount)}")
-
-    converter = UsdGbpConverter()
-    print(f"{amount} USD to GBP: {converter.convert_usd_to_gbp(amount)}")
-
-    converter = UsdCnyConverter()
-    print(f"{amount} USD to CNY: {converter.convert_usd_to_cny(amount)}")
+    converter = CurrencyConverter(user_currency_from, user_currency_to)
+    logging.info(f"{amount} {user_currency_from} to {user_currency_to}: {converter.convert_currency(amount)}")
 
 
 if __name__ == "__main__":
